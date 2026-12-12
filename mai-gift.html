@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12141c">
+<title>12.12 — A little gift for Mai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a8132a;--cream:#f6ecdc;--night:#12141c;--soft:#c9bfb2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#2a1520,transparent 50%),var(--night);color:var(--cream);font-family:"Cairo",sans-serif;overflow-x:hidden}
+.wrap{position:relative;width:min(100%,640px);margin:0 auto;padding:0 84px 0 20px}
+.spine{position:absolute;top:0;right:8px;width:64px;pointer-events:none}
+section{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;direction:ltr;text-align:left}
+.date{font-family:"Playfair Display",serif;letter-spacing:7px;color:var(--soft);font-size:15px}
+.title{font-family:"Playfair Display","Cairo",serif;font-style:italic;font-weight:500;font-size:clamp(46px,13vw,84px);line-height:1.02;margin:20px 0 18px;color:#fff}
+.sub{font-size:17px;line-height:1.9;color:var(--soft);max-width:380px;margin:0}
+.cue{margin-top:44px;font-family:"Playfair Display",serif;font-style:italic;color:#e8707f;display:flex;align-items:center;gap:10px}
+.cue i{display:inline-block;animation:bob 1.8s ease-in-out infinite;font-style:normal}
+@keyframes bob{50%{transform:translateY(8px)}}
+.intro{min-height:80svh;display:flex;flex-direction:column;justify-content:center}
+.h2{font-size:clamp(27px,6.5vw,38px);line-height:1.5;margin:0 0 16px;color:#fff}
+.lead{font-size:18px;line-height:2.1;color:var(--soft);margin:0}
+.letter-sec{padding:12vh 0}
+.script{font-family:"Playfair Display",serif;font-style:italic;color:#e8707f;direction:ltr;text-align:right;margin-bottom:8px}
+.letter-sec h2{font-size:clamp(25px,6vw,32px);margin:0 0 22px;color:#fff;line-height:1.6}
+.opener{font-weight:700;color:#ff9aa6;font-size:18px;margin:0 0 6px}
+.letter{font-size:clamp(17px,4.6vw,20px);line-height:2.15;margin:0}
+.w{color:rgba(246,236,220,.22);transition:color .4s}
+.w.on{color:var(--cream)}
+.finale{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh 0 14vh}
+.heart{width:min(300px,72vw);height:auto;overflow:visible}
+.heart-text{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;fill:var(--cream);text-anchor:middle;transition:opacity .6s}
+.final{font-family:"Playfair Display",serif;font-style:italic;direction:ltr;font-size:clamp(34px,9vw,52px);margin:20px 0 6px;color:#fff}
+.copy{color:var(--soft);line-height:2;font-size:17px;max-width:360px;margin:12px auto 0}
+.footer{margin-top:26px;font-family:"Playfair Display",serif;font-style:italic;direction:ltr;color:#e8707f}
+.mute:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mute{position:fixed;top:14px;left:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(18,20,28,.75);color:#fff;font-size:18px;cursor:pointer;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.mute.muted{opacity:.45;border-color:rgba(255,255,255,.15)}
+.mute.playing{border-color:#ff9aa6;box-shadow:0 0 14px rgba(232,112,127,.45)}
+@media(max-width:480px){.wrap{padding:0 74px 0 14px}.spine{right:4px}}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}.w{transition:none}html{scroll-behavior:auto}}
+
+.gate{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:24px 16px;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(138, 22, 42, 0.42), transparent 55%),
+    radial-gradient(circle at 78% 76%, rgba(122, 18, 36, 0.36), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, #1b1522 0%, #0d1018 100%);
+  transition:opacity .85s ease, transform .85s ease;
+}
+.gate.off{opacity:0;pointer-events:none}
+.gate-head{text-align:center;direction:ltr;z-index:2}
+.gate .date{font-family:"Playfair Display",serif;letter-spacing:8px;color:var(--cream);font-size:clamp(24px, 6vw, 32px);font-weight:500;margin-bottom:6px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.gate-sub{font-family:"Playfair Display",serif;font-size:clamp(20px, 5vw, 27px);color:#f3e6d3;letter-spacing:.5px;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+
+.scarf-btn{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(360px, 88vw);
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  animation:scarfFloat 4.2s ease-in-out infinite;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.scarf-btn:hover{transform:scale(1.03)}
+.scarf-btn:active{transform:scale(0.98)}
+.scarf-btn:focus-visible{outline:2px solid rgba(255, 226, 179, 0.7);outline-offset:8px;border-radius:28px}
+.scarf-btn svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 28px rgba(0,0,0,.55))}
+
+.scarf-label{
+  position:absolute;
+  top:41%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:46%;
+  text-align:center;
+  direction:ltr;
+  pointer-events:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.scarf-label span{
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(15px, 4.1vw, 19px);
+  line-height:1.3;
+  color:#fff8ee;
+  text-shadow:0 2px 12px rgba(24, 6, 11, 0.95), 0 0 22px rgba(255, 210, 150, 0.45);
+  animation:pulseText 2.8s ease-in-out infinite;
+}
+.scarf-label i{
+  font-style:normal;
+  font-size:13px;
+  color:#ff8a9b;
+  filter:drop-shadow(0 0 6px rgba(255,110,130,.6));
+  animation:heartBeat 1.8s ease-in-out infinite;
+}
+
+.scarf-btn .sp{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite}
+.scarf-btn .s2{animation-delay:-1s}
+.scarf-btn .s3{animation-delay:-2s}
+.scarf-btn .mh{transform-box:fill-box;transform-origin:center;animation:miniHeart 3.6s ease-in-out infinite}
+.scarf-btn .mh2{animation-delay:-1.8s}
+.scarf-btn .fringe-l{transform-box:fill-box;transform-origin:70% 0%;animation:swayL 4.2s ease-in-out infinite}
+.scarf-btn .fringe-r{transform-box:fill-box;transform-origin:30% 0%;animation:swayR 4.2s ease-in-out infinite}
+
+.scarf-btn.go{
+  animation:none;
+  transform:scale(1.16) translateY(-14px);
+  opacity:0;
+  transition:transform .75s cubic-bezier(.22,1,.36,1), opacity .65s ease;
+}
+
+@keyframes scarfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulseText{0%,100%{opacity:.86;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}50%{transform:scale(1)}75%{transform:scale(1.15)}}
+@keyframes twinkle{0%,100%{transform:scale(.45);opacity:.25}50%{transform:scale(1.15);opacity:1}}
+@keyframes miniHeart{0%,100%{transform:translateY(0) scale(.9);opacity:.55}50%{transform:translateY(-6px) scale(1.08);opacity:1}}
+@keyframes swayL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
+@keyframes swayR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.2deg)}}
+@media(prefers-reduced-motion:reduce){
+  .scarf-btn,.scarf-btn .sp,.scarf-btn .mh,.scarf-btn .fringe-l,.scarf-btn .fringe-r,.scarf-label span,.scarf-label i{animation:none}
+}
+</style>
+</head>
+<body>
+<audio id="giftMusic" loop preload="auto"></audio>
+<button class="mute muted" id="mute" aria-label="Mute or play music" aria-pressed="false" type="button">♪</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="knit" width="8" height="9" patternUnits="userSpaceOnUse"><rect width="8" height="9" fill="#a8132a"/><path d="M0.5 0.5 L4 6.5 L7.5 0.5" fill="none" stroke="#5e0715" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M0.5 -0.8 L4 5.2 L7.5 -0.8" fill="none" stroke="#ff8a96" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/></pattern></defs></svg>
+
+<div class="gate" id="gate" role="dialog" aria-label="Tap to open your gift">
+  <div class="gate-head">
+    <div class="date">12 . 12</div>
+    <p class="gate-sub">A little gift for Mai</p>
+  </div>
+
+  <button class="scarf-btn" id="seal" type="button" aria-label="Tap to open your gift">
+    <svg viewBox="0 0 360 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="heartGlow" cx="50%" cy="42%" r="48%">
+          <stop offset="0%" stop-color="#ffd9a0" stop-opacity="0.45"/>
+          <stop offset="42%" stop-color="#e87a64" stop-opacity="0.22"/>
+          <stop offset="75%" stop-color="#9e192d" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="scarfKnit" width="7" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+          <rect width="7" height="8" fill="#a81d2c"/>
+          <path d="M0.5 1 L3.5 6 L6.5 1" fill="none" stroke="#5c0914" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M0.5 -0.5 L3.5 4.5 L6.5 -0.5" fill="none" stroke="#e05363" stroke-opacity="0.32" stroke-width="1" stroke-linecap="round"/>
+        </pattern>
+        <linearGradient id="foldShadeA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d94858" stop-opacity="0.42"/>
+          <stop offset="50%" stop-color="#9c1726" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#45050d" stop-opacity="0.68"/>
+        </linearGradient>
+        <linearGradient id="foldShadeB" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e35666" stop-opacity="0.38"/>
+          <stop offset="55%" stop-color="#8f1422" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#3d040b" stop-opacity="0.72"/>
+        </linearGradient>
+        <linearGradient id="knotGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4a060f" stop-opacity="0.5"/>
+          <stop offset="45%" stop-color="#c93646" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#3b040a" stop-opacity="0.75"/>
+        </linearGradient>
+        <linearGradient id="goldHeart" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff0c2"/>
+          <stop offset="100%" stop-color="#cfa052"/>
+        </linearGradient>
+        <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1a0206" flood-opacity="0.65"/>
+        </filter>
+        <path id="star4" d="M0-8 Q1.1-1.1 8 0 Q1.1 1.1 0 8 Q-1.1 1.1 -8 0 Q-1.1-1.1 0-8 Z"/>
+        <path id="miniHeartShape" d="M0 4 C-6 -1 -8 -6 -4 -8.5 C-1.5 -10 0 -7.5 0 -6 C0 -7.5 1.5 -10 4 -8.5 C8 -6 6 -1 0 4 Z"/>
+      </defs>
+
+      <circle cx="180" cy="175" r="168" fill="url(#heartGlow)"/>
+
+      <g class="fringe-l" filter="url(#softDrop)">
+        <path d="M158 272 L124 342 L166 355 L192 284 Z" fill="url(#scarfKnit)"/>
+        <path d="M158 272 L124 342 L166 355 L192 284 Z" fill="url(#foldShadeB)"/>
+        <path d="M167 278 L136 344 M176 281 L147 348 M184 283 L157 351" stroke="#47050d" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <g stroke="#9e1b29" stroke-width="3.2" stroke-linecap="round">
+          <line x1="126" y1="342" x2="117" y2="366"/><line x1="133" y1="344" x2="125" y2="369"/>
+          <line x1="140" y1="346" x2="133" y2="371"/><line x1="147" y1="349" x2="141" y2="373"/>
+          <line x1="154" y1="351" x2="149" y2="375"/><line x1="161" y1="353" x2="157" y2="377"/>
+          <line x1="166" y1="354" x2="163" y2="378"/>
+        </g>
+      </g>
+
+      <g class="fringe-r" filter="url(#softDrop)">
+        <path d="M174 282 L202 354 L244 338 L208 268 Z" fill="url(#scarfKnit)"/>
+        <path d="M174 282 L202 354 L244 338 L208 268 Z" fill="url(#foldShadeA)"/>
+        <path d="M183 280 L212 349 M192 276 L223 345 M200 272 L233 341" stroke="#47050d" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+        <g stroke="#9e1b29" stroke-width="3.2" stroke-linecap="round">
+          <line x1="204" y1="353" x2="210" y2="377"/><line x1="211" y1="350" x2="218" y2="374"/>
+          <line x1="218" y1="348" x2="226" y2="371"/><line x1="225" y1="345" x2="234" y2="368"/>
+          <line x1="232" y1="342" x2="242" y2="365"/><line x1="239" y1="339" x2="249" y2="361"/>
+          <line x1="244" y1="337" x2="255" y2="358"/>
+        </g>
+      </g>
+
+      <g filter="url(#softDrop)">
+        <path d="M180 94 C145 48, 72 54, 58 118 C45 178, 98 228, 174 268 L194 244 C124 206, 82 164, 92 122 C100 84, 146 82, 174 114 Z" fill="url(#scarfKnit)"/>
+        <path d="M180 94 C145 48, 72 54, 58 118 C45 178, 98 228, 174 268 L194 244 C124 206, 82 164, 92 122 C100 84, 146 82, 174 114 Z" fill="url(#foldShadeB)"/>
+        <path d="M176 102 C142 62, 82 68, 72 120 C61 172, 108 216, 182 256" fill="none" stroke="#47050d" stroke-opacity="0.45" stroke-width="2.5"/>
+
+        <path d="M180 94 C215 48, 288 54, 302 118 C315 178, 262 228, 186 268 L166 244 C236 206, 278 164, 268 122 C260 84, 214 82, 186 114 Z" fill="url(#scarfKnit)"/>
+        <path d="M180 94 C215 48, 288 54, 302 118 C315 178, 262 228, 186 268 L166 244 C236 206, 278 164, 268 122 C260 84, 214 82, 186 114 Z" fill="url(#foldShadeA)"/>
+        <path d="M184 102 C218 62, 278 68, 288 120 C299 172, 252 216, 178 256" fill="none" stroke="#47050d" stroke-opacity="0.45" stroke-width="2.5"/>
+      </g>
+
+      <g filter="url(#softDrop)">
+        <path d="M192 104 C158 58, 92 64, 80 122 C68 178, 118 224, 192 264 L208 238 C142 202, 104 166, 112 126 C120 92, 162 92, 186 122 Z" fill="url(#scarfKnit)"/>
+        <path d="M192 104 C158 58, 92 64, 80 122 C68 178, 118 224, 192 264 L208 238 C142 202, 104 166, 112 126 C120 92, 162 92, 186 122 Z" fill="url(#foldShadeA)"/>
+        <path d="M188 112 C156 74, 102 78, 94 124 C85 170, 128 212, 198 250" fill="none" stroke="#ff9aa6" stroke-opacity="0.25" stroke-width="1.5"/>
+
+        <path d="M168 104 C202 58, 268 64, 280 122 C292 178, 242 224, 168 264 L152 238 C218 202, 256 166, 248 126 C240 92, 198 92, 174 122 Z" fill="url(#scarfKnit)"/>
+        <path d="M168 104 C202 58, 268 64, 280 122 C292 178, 242 224, 168 264 L152 238 C218 202, 256 166, 248 126 C240 92, 198 92, 174 122 Z" fill="url(#foldShadeB)"/>
+        <path d="M172 112 C204 74, 258 78, 266 124 C275 170, 232 212, 162 250" fill="none" stroke="#ff9aa6" stroke-opacity="0.25" stroke-width="1.5"/>
+      </g>
+
+      <g filter="url(#softDrop)">
+        <path d="M148 250 C168 236, 196 238, 214 252 C218 264, 212 278, 200 284 C182 274, 162 272, 146 280 C140 270, 142 258, 148 250 Z" fill="url(#scarfKnit)"/>
+        <path d="M148 250 C168 236, 196 238, 214 252 C218 264, 212 278, 200 284 C182 274, 162 272, 146 280 C140 270, 142 258, 148 250 Z" fill="url(#knotGrad)"/>
+        <path d="M146 264 C168 254, 192 256, 212 268" fill="none" stroke="#45040b" stroke-opacity="0.55" stroke-width="2.2"/>
+      </g>
+
+      <use class="mh" href="#miniHeartShape" x="86" y="72" transform="rotate(-18 86 72) scale(0.85)" fill="url(#goldHeart)"/>
+      <use class="mh mh2" href="#miniHeartShape" x="286" y="88" transform="rotate(16 286 88) scale(1.2)" fill="url(#goldHeart)"/>
+      <use class="mh" href="#miniHeartShape" x="78" y="238" transform="rotate(-14 78 238) scale(1.15)" fill="url(#goldHeart)"/>
+      <use class="mh mh2" href="#miniHeartShape" x="272" y="232" transform="rotate(20 272 232) scale(0.85)" fill="url(#goldHeart)"/>
+
+      <use class="sp" href="#star4" x="56" y="114" fill="#fff2c6" transform="scale(0.95)"/>
+      <use class="sp s2" href="#star4" x="314" y="136" fill="#ffe4b5" transform="scale(0.85)"/>
+      <use class="sp s3" href="#star4" x="62" y="206" fill="#fff2c6" transform="scale(1.05)"/>
+      <use class="sp" href="#star4" x="304" y="202" fill="#ffe4b5" transform="scale(0.9)"/>
+      <use class="sp s2" href="#star4" x="122" y="138" fill="#fff5d6" transform="scale(0.65)"/>
+      <use class="sp s3" href="#star4" x="236" y="144" fill="#fff5d6" transform="scale(0.75)"/>
+
+      <circle cx="104" cy="66" r="1.6" fill="#ffe8b3" opacity="0.75"/>
+      <circle cx="256" cy="70" r="1.8" fill="#ffe8b3" opacity="0.8"/>
+      <circle cx="48" cy="162" r="1.5" fill="#ffe8b3" opacity="0.65"/>
+      <circle cx="318" cy="172" r="1.6" fill="#ffe8b3" opacity="0.7"/>
+      <circle cx="104" cy="248" r="1.8" fill="#ffe8b3" opacity="0.8"/>
+      <circle cx="254" cy="246" r="1.5" fill="#ffe8b3" opacity="0.7"/>
+    </svg>
+
+    <div class="scarf-label">
+      <span>Tap to open your gift</span>
+      <i>❤</i>
+    </div>
+  </button>
+</div>
+
+<div class="wrap" id="wrap">
+  <svg class="spine" id="spine" aria-hidden="true">
+    <defs><mask id="sm" maskUnits="userSpaceOnUse"><path id="smp" pathLength="1" fill="none" stroke="#fff" stroke-width="44" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
+    <g mask="url(#sm)"><path id="s1" fill="none" stroke="#4d0613" stroke-width="30"/><path id="s2" fill="none" stroke="url(#knit)" stroke-width="25"/><path id="s3" fill="none" stroke="#f6ecdc" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 5"/></g>
+  </svg>
+
+  <section class="hero" dir="ltr">
+    <div class="date">12 . 12</div>
+    <h1 class="title">A little gift<br>for Mai</h1>
+    <p class="sub">This 12/12, I'd love to give you this special gift.</p>
+    <div class="cue"><i>↓</i> Scroll to unwind the scarf</div>
+  </section>
+
+  <section class="intro">
+    <h2 class="h2">هدية صغيرة بس يارب تفرحك ❤️</h2>
+    <p class="lead">اخترتلك الشال ده علشان كل ما تلبسيه يوصلك إحساس الدفا، ويفكرك قد إيه إنتي غالية عندي.</p>
+  </section>
+
+  <section class="letter-sec">
+    <div class="script">A letter for you</div>
+    <h2>إلى ميوشتي ونور عيني 💗</h2>
+    <p class="opener">بمناسبة 12/12 حابب أقولك ...</p>
+    <p class="letter" id="letter">انا كل يوم بحبك عن اليوم الي قبله حبي ليكي بيزيد في قلبي عمري ما عرفت ابطل احبك عشان انا كل يوم بتمني من ربنا اننا منبعدش عن بعض ابدا ربنا يخليكي ليا يروح قلبي ونفضل سوا العمر كله عشان انا مليش غيرك حرفيا ف الدنيا دي كلهااا، والله انتي الدنيا بلهفتها انتي كل حاجه ليا حرفيا انتي بقيتي حته مني ومقدرش استغني عنك ابدا في يوم من الايام مقدرش اعيش يوم وانتي مش معايا انا بحبك بجد وبتمني من قلبي نفضل مع بعض وتكمل حياتنا مع بعض مهما عدينا بظروف ومشاكل نفسي نفضل سوا ومع بعض ومفيش حاجه تقدر تفرقنا عن بعض وانشاء الله مفيش حاجه تقدر تفرقنا عن بعض عشان انا اصلا مليش غيرك في الحياه عمتا ومش هعرف اعيش من غيرك ربنا يخليكي ليا يروح قلبي وميحرمنيش منك ابدا يعمري ❤️❤️❤️🫂🌍</p>
+  </section>
+
+  <section class="finale" id="finale">
+    <svg class="heart" viewBox="-10 -10 220 200" aria-hidden="true">
+      <defs><path id="hp" d="M100 165 C20 105 10 55 55 35 C80 25 100 45 100 60 C100 45 120 25 145 35 C190 55 180 105 100 165 Z"/><mask id="hm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="220"><path id="hmp" d="M100 165 C20 105 10 55 55 35 C80 25 100 45 100 60 C100 45 120 25 145 35 C190 55 180 105 100 165 Z" pathLength="1" fill="none" stroke="#fff" stroke-width="40" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
+      <g mask="url(#hm)"><use href="#hp" stroke="#4d0613" stroke-width="22" fill="none"/><use href="#hp" stroke="url(#knit)" stroke-width="17" fill="none"/><use href="#hp" stroke="#f6ecdc" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 5" fill="none"/></g>
+      <text class="heart-text" id="ht" x="100" y="100" style="opacity:0">12 . 12</text>
+    </svg>
+    <div class="final">Wrapped in Love</div>
+    <h2 class="h2" style="margin-top:6px">كل سنة وإنتي في قلبي</h2>
+    <p class="copy">أتمنى الشال ده يفكرك دايمًا إنك غالية عندي،<br>وإن الهدية دي معمولة بحب علشانك.</p>
+    <div class="footer">Made with all my love ❤️</div>
+  </section>
+</div>
+
+<script>
+var START_AT = 89; // 1:29 بالدقيقة والثانية
+var music = document.getElementById("giftMusic");
+var muteBtn = document.getElementById("mute");
+var gate = document.getElementById("gate");
+var seal = document.getElementById("seal");
+var gateClosing = false;
+var candidates = [
+  "Albumaty.Com_bhaa_sltan_maaya.mp3",
+  "song.mp3",
+  "song[1].mp3",
+  "song[1]_2.mp3"
+];
+var srcIndex = 0;
+var seekApplied = false;
+
+function syncMuteUi() {
+  var isPlaying = !music.paused && !music.muted;
+  muteBtn.classList.toggle("muted", !isPlaying);
+  muteBtn.classList.toggle("playing", isPlaying);
+  muteBtn.setAttribute("aria-pressed", String(isPlaying));
+}
+
+function getTargetTime() {
+  if (isFinite(music.duration) && music.duration > 0) {
+    return music.duration > START_AT + 1 ? START_AT : 0;
+  }
+  return START_AT;
+}
+
+function applyStartPosition(force) {
+  if (seekApplied && !force) return;
+  var target = getTargetTime();
+  if (target <= 0) {
+    seekApplied = true;
+    return;
+  }
+  try {
+    if (typeof music.fastSeek === "function" && (!isFinite(music.duration) || target < music.duration)) {
+      music.fastSeek(target);
+    } else {
+      music.currentTime = target;
+    }
+    seekApplied = true;
+  } catch (e) {}
+}
+
+function setCandidate(idx) {
+  if (idx >= candidates.length) return false;
+  srcIndex = idx;
+  seekApplied = false;
+  music.src = encodeURI(candidates[idx]);
+  music.load();
+  return true;
+}
+
+setCandidate(0);
+
+function startPlaybackWithRetry() {
+  music.muted = false;
+  if (!music.getAttribute("src")) {
+    setCandidate(0);
+  }
+  applyStartPosition(true);
+  var p = music.play();
+  if (p && typeof p.then === "function") {
+    p.then(function () {
+      applyStartPosition(false);
+      syncMuteUi();
+    }).catch(function () {
+      if (srcIndex + 1 < candidates.length) {
+        setCandidate(srcIndex + 1);
+        music.play().then(function () {
+          applyStartPosition(false);
+          syncMuteUi();
+        }).catch(function () {
+          syncMuteUi();
+        });
+      } else {
+        syncMuteUi();
+      }
+    });
+  } else {
+    applyStartPosition(false);
+    syncMuteUi();
+  }
+}
+
+music.addEventListener("loadedmetadata", function () {
+  applyStartPosition(true);
+  if (!music.paused) applyStartPosition(false);
+});
+
+music.addEventListener("canplay", function () {
+  if (!seekApplied && !music.paused) applyStartPosition(true);
+});
+
+music.addEventListener("playing", function () {
+  if (!seekApplied && music.currentTime < START_AT - 2) {
+    applyStartPosition(true);
+  }
+  syncMuteUi();
+});
+
+music.addEventListener("error", function () {
+  if (srcIndex + 1 < candidates.length) {
+    setCandidate(srcIndex + 1);
+    if (!music.paused || gateClosing) {
+      music.play().catch(function () {});
+    }
+  } else {
+    syncMuteUi();
+  }
+});
+
+music.addEventListener("play", syncMuteUi);
+music.addEventListener("pause", syncMuteUi);
+
+function openGiftGate() {
+  if (gateClosing) return;
+  gateClosing = true;
+  startPlaybackWithRetry();
+  seal.classList.add("go");
+  gate.classList.add("off");
+  setTimeout(function () {
+    gate.style.display = "none";
+  }, 850);
+}
+
+seal.addEventListener("click", function (ev) {
+  ev.preventDefault();
+  openGiftGate();
+});
+
+muteBtn.addEventListener("click", function (ev) {
+  ev.stopPropagation();
+  if (music.paused) {
+    startPlaybackWithRetry();
+  } else {
+    music.pause();
+    syncMuteUi();
+  }
+});
+
+var wrap = document.getElementById("wrap"), still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sm = document.getElementById("smp"), hm = document.getElementById("hmp"), ht = document.getElementById("ht");
+var words = [], lt = document.getElementById("letter"), parts = lt.textContent.trim().split(/\s+/);
+lt.textContent = "";
+parts.forEach(function (t, i) {
+  var s = document.createElement("span");
+  s.className = "w";
+  s.textContent = t;
+  lt.appendChild(s);
+  words.push(s);
+  if (i < parts.length - 1) lt.appendChild(document.createTextNode(" "));
+});
+
+function buildSpine() {
+  var H = wrap.scrollHeight, sp = document.getElementById("spine"), d = "M32 -20 Q62 140 32 300";
+  for (var y = 600; y < H + 300; y += 300) d += " T32 " + y;
+  sp.setAttribute("height", H);
+  sp.setAttribute("viewBox", "0 0 64 " + H);
+  ["smp", "s1", "s2", "s3"].forEach(function (id) {
+    document.getElementById(id).setAttribute("d", d);
+  });
+  update();
+}
+function clamp(v) { return Math.max(0, Math.min(1, v)); }
+function update() {
+  var vh = window.innerHeight, top = wrap.getBoundingClientRect().top, H = wrap.scrollHeight;
+  sm.style.strokeDashoffset = still ? 0 : 1 - clamp((vh * 0.62 - top) / (H - vh * 0.38));
+  var r = document.getElementById("finale").getBoundingClientRect(), hp = still ? 1 : clamp((vh * 0.9 - r.top) / (r.height * 0.55));
+  hm.style.strokeDashoffset = 1 - hp;
+  ht.style.opacity = hp > 0.95 ? 1 : 0;
+  var lr = lt.getBoundingClientRect(), p = still ? 1 : clamp((vh * 0.7 - lr.top) / (lr.height * 0.9)), n = Math.round(p * words.length);
+  words.forEach(function (w, i) { w.classList.toggle("on", i < n); });
+}
+window.addEventListener("scroll", update, { passive: true });
+window.addEventListener("resize", buildSpine);
+window.addEventListener("load", function () {
+  buildSpine();
+  syncMuteUi();
+});
+buildSpine();
+</script>
+</body>
+</html>
